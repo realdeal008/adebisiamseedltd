@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from 'next/image';
 import { motion, useMotionValue, useTransform } from "framer-motion";
 
 type Slide = {
@@ -89,7 +90,7 @@ const HeroSlider: React.FC = () => {
     const isIOS = /iphone|ipad|ipod/.test(ua);
     const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 
-    if (isIOS && isSafari && (window.DeviceOrientationEvent as any)?.requestPermission) {
+    if (isIOS && isSafari && (window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> })?.requestPermission) {
       setShowPermissionButton(true);
     } else {
       enableGyro(); // Android + desktop fallback → auto enable
@@ -99,7 +100,7 @@ const HeroSlider: React.FC = () => {
   // Ask for permission on iOS
   const requestPermission = async () => {
     try {
-      const permission = await (DeviceOrientationEvent as any).requestPermission();
+      const permission = await (DeviceOrientationEvent as unknown as { requestPermission: () => Promise<string> }).requestPermission();
       if (permission === "granted") {
         enableGyro();
         setShowPermissionButton(false);

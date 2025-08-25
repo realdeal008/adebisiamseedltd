@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from 'next/image';
 import { ArrowRight, Building, Fuel, Home, MapPin, ShoppingCart, Tractor } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, easeOut } from "framer-motion";
 
 // Example data
 const services = [
@@ -24,7 +25,7 @@ const services = [
         "Sales of modern farming machinery and agricultural equipment",
       icon: <Tractor size={20} className="text-black"  />,
       image:
-        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     
   },
    
@@ -33,7 +34,7 @@ const services = [
       description: "Comprehensive construction services and project management",
       icon: <Building size={20} className="text-black"/>,
       image:
-        "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+        "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
     
   },
     {
@@ -41,7 +42,7 @@ const services = [
       description: "Energy sector solutions and petroleum industry services",
       icon: <Fuel size={20} className="text-black"  />,
       image:
-        "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+        "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
    
   },
 
@@ -50,7 +51,7 @@ const services = [
       description: "Wide range of commercial trading and retail services",
       icon: <ShoppingCart size={20} className="text-black" />,
       image:
-        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwa90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
    
   },
 ];
@@ -58,15 +59,10 @@ const services = [
 // Animation Variants
 const cardVariants = {
   hidden: { opacity: 0, y: 50 },
-  visible: (i: number) => ({
+  visible: { 
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.6,
-      delay: i * 0.2,
-      ease: "easeOut",
-    },
-  }),
+  },
 };
 
 export default function Services() {
@@ -96,10 +92,9 @@ export default function Services() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            custom={index}
           >
             <div className="service-image">
-              <img src={service.image} alt={service.title} />
+              <Image src={service.image} alt={service.title} layout="fill" objectFit="cover" />
 
               {/* Gradient shimmer sweep */}
               <motion.div
